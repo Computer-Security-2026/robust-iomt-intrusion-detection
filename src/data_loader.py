@@ -19,7 +19,8 @@ def get_attack_name(file_path):
     file_name = os.path.basename(file_path)
     file_name = file_name.replace("_train.pcap.csv", "")
     file_name = file_name.replace("_test.pcap.csv", "")
-    return file_name                                 # 'ARP_Spoofing'
+    return file_name# 'ARP_Spoofing'
+    
 def read_folder(folder):
     #Read every CSV in a folder into one table
     #Adds two columns attack and label
@@ -40,6 +41,7 @@ def read_folder(folder):
         raise FileNotFoundError("No CSV files found in " + folder)
     #Stack all the tables on top of each other into one big table
     return pd.concat(all_tables, ignore_index=True)
+    
 def load_data(data_folder="data", holdout=None):
     #Load scale the train and test data for the models
     #An attack name to remove from training only
@@ -93,6 +95,7 @@ def load_data(data_folder="data", holdout=None):
     }
     print_summary(data)
     return data
+    
 def print_summary(data):
     #print a short report
     print("------------------------------------------")
@@ -111,6 +114,7 @@ def print_summary(data):
     print("Bad values left in X_train:", np.isnan(data["X_train"]).sum())
     print("Bad values left in X_test:", np.isnan(data["X_test"]).sum())
     print("------------------------------------------")
+    
 #This part only runs when you type:  python -m src.data_loader
 if __name__ == "__main__":
     print("NORMAL RUN (all attacks in training)")
