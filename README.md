@@ -1,68 +1,323 @@
 # Robust IoMT Intrusion Detection
 
-This repository contains the CS 4371 group project based on **Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection**. The project will reproduce a manageable baseline from the published implementation and evaluate how the detector behaves when network-flow features are incomplete or noisy.
+CS 4371 group project based on the paper *Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection*.
+
+This project implements and evaluates two binary intrusion-detection models for medical Internet of Things network traffic:
+
+1. A supervised one-dimensional convolutional neural network (1D CNN).
+2. A benign-only Isolation Forest anomaly detector.
+
+Both models classify CICIoMT2024 network-flow records as normal or malicious/suspicious. They are evaluated on the same test records using accuracy, precision, recall, F1 score, false-negative rate, and confusion matrices.
 
 ## Research question
 
-How robust is a CNN-based medical Internet of Things intrusion detector when selected network-flow features are missing or corrupted?
+How effectively can a supervised 1D CNN and a benign-only Isolation Forest distinguish malicious medical-IoT network traffic from benign traffic?
 
-## Proposed contribution
+## Dataset
 
-The project will:
+The project uses a manageable sample of the CICIoMT2024 dataset.
 
-1. reproduce the paper's binary benign-versus-malicious classification baseline;
-2. evaluate the baseline with clean test data;
-3. introduce controlled feature corruption at several levels;
-4. measure accuracy, macro-F1, false-negative rate, and confusion matrices; and
-5. evaluate a simple mitigation such as median imputation or noise-augmented training.
+### Training data
 
-The final demonstration is intended to classify sample network-flow records and compare clean-data performance with performance under feature corruption. The precise corruption method and levels will be finalized after the baseline runs successfully.
+| Traffic category | Records |
+| --- | ---: |
+| Benign | 2,000 |
+| ARP Spoofing | 2,000 |
+| Recon Port Scan | 2,000 |
+| **Total** | **6,000** |
+
+### Test data
+
+| Traffic category | Records |
+| --- | ---: |
+| Benign | 2,000 |
+| ARP Spoofing | 1,744 |
+| Recon Port Scan | 2,000 |
+| **Total** | **5,744** |
+
+Each record contains 45 numerical network-flow features.
+
+The data loader:
+
+- obtains the traffic category from each CSV filename;
+- assigns `0` to benign traffic and `1` to malicious traffic;
+- replaces infinite values with missing values;
+- fills missing values using medians calculated from the training data;
+- fits a `StandardScaler` only on the training data; and
+- applies the fitted scaler to both training and test data.
+
+Fitting preprocessing objects only on the training data prevents test-data leakage.
+
+## Models
+
+### 1D CNN
+
+The supervised CNN trains using the network-flow features and their binary labels.
+
+Architecture:
+
+```text
+Conv1D (32 filters, kernel size 3)
+MaxPooling1D (pool size 2)
+Conv1D (64 filters, kernel size 3)
+MaxPooling1D (pool size 2)
+Flatten
+Dense (128 neurons, ReLU)
+Dense (1 neuron, sigmoid)
+```
+
+Training configuration:
+
+| Setting | Value |
+| --- | --- |
+| Optimizer | Adam |
+| Loss | Binary cross-entropy |
+| Epochs | 10 |
+| Batch size | 32 |
+| Validation proportion | 20% |
+| Classification threshold | 0.75 |
+| Random seed | 42 |
+
+The CNN outputs:
+
+- a binary prediction (`0` = benign, `1` = malicious); and
+- a malicious-traffic probability.
+
+### Isolation Forest
+
+The Isolation Forest is trained using only the 2,000 benign training records. The algorithm receives the 45 traffic features but does not receive attack labels during model fitting.
+
+The labels are used earlier by the data loader to select the benign-only training subset.
+
+Configuration:
+
+| Setting | Value |
+| --- | --- |
+| Number of estimators | 100 |
+| Contamination | `auto` |
+| Random seed | 42 |
+| CPU jobs | All available cores |
+
+The Isolation Forest outputs:
+
+- a binary prediction (`0` = normal, `1` = suspicious); and
+- an anomaly score, where a higher value indicates more unusual traffic.
+
+A suspicious prediction is not proof of a previously unknown attack. It indicates traffic that differs from the learned benign pattern and may require investigation.
+
+## Verified results
+The following metrics are from one verified clean-sample run using Python 3.12.10 and TensorFlow 2.21.0. CNN results may vary slightly between runs because deterministic TensorFlow operations are not enabled. For example, a second complete run produced 93.00% CNN accuracy compared with 93.19% in the run reported below.
+
+The complete pipeline was executed using Python 3.12.10 and TensorFlow 2.21.0.
+
+| Metric | CNN | Isolation Forest |
+| --- | ---: | ---: |
+| Accuracy | **93.19%** | 86.82% |
+| Precision | **98.58%** | 91.54% |
+| Recall | **90.87%** | 87.90% |
+| F1 score | **94.57%** | 89.69% |
+| False-negative rate | **9.13%** | 12.10% |
+| True negatives | **1,951** | 1,696 |
+| False positives | **49** | 304 |
+| False negatives | **342** | 453 |
+| True positives | **3,402** | 3,291 |
+
+The CNN performed better on every reported metric. It detected 3,402 of the 3,744 malicious test records and produced 49 false alarms.
+
+The Isolation Forest detected 3,291 malicious records without fitting on labeled attack examples, but it missed 453 attacks and produced 304 false alarms.
+
+## Requirements
+
+The complete pipeline was verified with:
+
+- Windows 11
+- Python 3.12.10
+- TensorFlow 2.21.0
+
+Install the exact Python dependencies from `requirements.txt`.
+
+## Setup
+
+Clone the repository and open its root directory:
+
+```powershell
+git clone https://github.com/Computer-Security-2026/robust-iomt-intrusion-detection.git
+cd robust-iomt-intrusion-detection
+git switch dev
+```
+
+Create a virtual environment:
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+Activate it in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+Upgrade `pip` and install the dependencies:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Confirm the Python and TensorFlow versions:
+
+```powershell
+python --version
+python -c "import tensorflow as tf; print(tf.__version__)"
+```
+
+## Running the complete pipeline
+
+Run all commands from the repository root.
+
+### 1. Train and run the CNN
+
+```powershell
+python -m src.cnn_model
+```
+
+Generated files:
+
+```text
+results/cnn_predictions.npy
+results/cnn_probabilities.npy
+```
+
+### 2. Train and run the Isolation Forest
+
+```powershell
+python -m src.isolation_forest
+```
+
+Generated files:
+
+```text
+results/isolation_forest_predictions.npy
+results/isolation_forest_scores.npy
+```
+
+### 3. Evaluate both models
+
+```powershell
+python -m src.evaluation
+```
+
+Generated files:
+
+```text
+results/metrics.csv
+results/cm_cnn.png
+results/cm_isolation_forest.png
+```
+
+The prediction arrays must contain the same number of records and remain in the same row order as `y_test`. The evaluation module checks their lengths before calculating the metrics.
+
+### 4. Run the automated tests
+
+```powershell
+python -m pytest tests -v
+```
+
+Verified test result:
+
+```text
+9 passed
+```
+
+The tests verify:
+
+- the expected 45 input features;
+- binary label values;
+- removal of invalid feature values;
+- held-out attack filtering behavior;
+- benign-only training selection;
+- attack-name extraction;
+- Isolation Forest prediction format;
+- anomaly-score behavior; and
+- rejection of empty training data.
+
+## Repository structure
+
+```text
+.
+|-- AI_AUDIT.md
+|-- README.md
+|-- requirements.txt
+|-- data/
+|   |-- README.md
+|   `-- sample/
+|       |-- train/
+|       `-- test/
+|-- src/
+|   |-- __init__.py
+|   |-- data_loader.py
+|   |-- cnn_model.py
+|   |-- isolation_forest.py
+|   `-- evaluation.py
+|-- tests/
+|   |-- test_data_loader.py
+|   `-- test_isolation_forest.py
+`-- results/
+    |-- README.md
+    |-- cnn_predictions.npy
+    |-- cnn_probabilities.npy
+    |-- isolation_forest_predictions.npy
+    |-- isolation_forest_scores.npy
+    |-- metrics.csv
+    |-- cm_cnn.png
+    `-- cm_isolation_forest.png
+```
+
+Generated result files may be excluded from Git and recreated by running the pipeline.
+
+## Team contributions
+
+| Team member | Primary contribution |
+| --- | --- |
+| Sapnil Basnet | Paper review, verification, coordination, and project integration |
+| Joseph Andrews | Dataset loading, labeling, cleaning, scaling, and holdout support |
+| Andres Rosso | 1D CNN implementation, training, prediction, and output generation |
+| Danah Alqahtani | Isolation Forest implementation, anomaly scores, output generation, and automated tests |
+| Karen Nyadu | Evaluation metrics, confusion matrices, and results generation |
+
+## Reproducibility
+
+The project sets seed `42` for sampling, NumPy, TensorFlow, the train/validation split, and Isolation Forest. However, deterministic TensorFlow operations are not enabled, so CNN results can vary slightly between runs and machines. The results table represents one verified sample run rather than guaranteed identical output.
+
+For every reported run, record:
+
+- Python and package versions;
+- dataset files;
+- preprocessing choices;
+- train/test split;
+- model settings;
+- classification threshold;
+- random seed; and
+- commands used.
+
+AI-generated code or documentation is treated as unverified until it has been reviewed and tested. Material AI assistance is recorded in [`AI_AUDIT.md`](AI_AUDIT.md).
+
+## Limitations
+
+- The experiment uses a small sample containing only two attack categories.
+- The reported task is binary classification, not attack-family identification.
+- The reported run used the clean sample split and did not test controlled feature corruption or a held-out attack.
+- Therefore, the results do not demonstrate confirmed unknown-attack detection.
+- The Isolation Forest uses labels during preprocessing to select benign training records, although model fitting itself is unsupervised.
+- The CNN uses a fixed threshold of 0.75 that was not extensively optimized.
+- The models were evaluated on dataset records, not live hospital traffic.
+- The system has not been deployed in a hospital or connected to real medical devices.
+- Results from this sample should not be generalized to every IoMT device or attack type.
 
 ## Source material
 
 - Paper: *Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection*
-- Original implementation: https://github.com/alirezamohamadiam/Securing-Healthcare-with-Deep-Learning-A-CNN-Based-Model-for-medical-IoT-Threat-Detection
-- Dataset referenced by the implementation: CICIoMT2024
-
-## Team responsibilities
-
-| Responsibility | Owner | Deliverable |
-| --- | --- | --- |
-| Independent reviewer | TBD | One-page independent paper review completed before reading the instructor AI review |
-| Student researcher | TBD | Proposed topic, course connection, applications, and AI Idea Appendix |
-| Reproducibility checker | TBD | Baseline, robustness experiment, demo, and AI-code verification plan |
-| Audit and integration | TBD | AI disagreement table, `AI_AUDIT.md`, repository organization, and final proposal assembly |
-
-## Repository layout
-
-```text
-.
-|-- AI_AUDIT.md        # Required team AI verification log
-|-- README.md           # Project overview and status
-|-- data/README.md      # Dataset acquisition and handling policy
-|-- proposal/README.md  # Proposal assembly checklist
-|-- src/                # Implementation code (added after proposal approval)
-|-- tests/              # Automated checks
-`-- results/            # Reproducible metrics and figures
-```
-
-## Reproducibility rules
-
-- Do not commit the complete dataset or generated model artifacts unless their licenses and sizes permit it.
-- Record the exact dataset files, preprocessing choices, split strategy, random seeds, package versions, and commands used for every reported result.
-- Compare performance with macro-F1 and false-negative rate in addition to accuracy.
-- Treat an AI-generated code suggestion as unverified until it has been reviewed and tested.
-- Record every AI output the team relies on in [`AI_AUDIT.md`](AI_AUDIT.md).
-
-## Current status
-
-- [x] Repository created
-- [x] Project topic selected
-- [x] AI verification log initialized
-- [ ] Course identifier confirmed with the instructor
-- [ ] Team names and responsibilities added
-- [ ] Independent review completed and locked
-- [ ] Instructor AI review comparison completed
-- [ ] Proposal submitted
-- [ ] Baseline reproduced
-- [ ] Robustness experiment implemented
+- [Original paper implementation](https://github.com/alirezamohamadiam/Securing-Healthcare-with-Deep-Learning-A-CNN-Based-Model-for-medical-IoT-Threat-Detection)
+- Dataset: CICIoMT2024
