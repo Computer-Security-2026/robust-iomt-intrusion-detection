@@ -20,7 +20,9 @@ def get_attack_name(file_path):
     file_name = file_name.replace("_train.pcap.csv", "")
     file_name = file_name.replace("_test.pcap.csv", "")
     return file_name# 'ARP_Spoofing'
-    
+
+#This function reads every CSV in one folder, adds an attack name 
+#and a 0/1 label to every row, and stacks all the files into one table.
 def read_folder(folder):
     #Read every CSV in a folder into one table
     #Adds two columns attack and label
