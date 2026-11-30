@@ -106,6 +106,7 @@ The Isolation Forest outputs:
 A suspicious prediction is not proof of a previously unknown attack. It indicates traffic that differs from the learned benign pattern and may require investigation.
 
 ## Verified results
+The following metrics are from one verified clean-sample run using Python 3.12.10 and TensorFlow 2.21.0. CNN results may vary slightly between runs because deterministic TensorFlow operations are not enabled. For example, a second complete run produced 93.00% CNN accuracy compared with 93.19% in the run reported below.
 
 The complete pipeline was executed using Python 3.12.10 and TensorFlow 2.21.0.
 
@@ -142,6 +143,7 @@ Clone the repository and open its root directory:
 ```powershell
 git clone https://github.com/Computer-Security-2026/robust-iomt-intrusion-detection.git
 cd robust-iomt-intrusion-detection
+git switch dev
 ```
 
 Create a virtual environment:
@@ -287,7 +289,7 @@ Generated result files may be excluded from Git and recreated by running the pip
 
 ## Reproducibility
 
-The project uses a fixed random seed of `42` for preprocessing samples, CNN initialization and Isolation Forest construction.
+The project sets seed `42` for sampling, NumPy, TensorFlow, the train/validation split, and Isolation Forest. However, deterministic TensorFlow operations are not enabled, so CNN results can vary slightly between runs and machines. The results table represents one verified sample run rather than guaranteed identical output.
 
 For every reported run, record:
 
@@ -306,8 +308,8 @@ AI-generated code or documentation is treated as unverified until it has been re
 
 - The experiment uses a small sample containing only two attack categories.
 - The reported task is binary classification, not attack-family identification.
-- The reported experiment uses `holdout=None`.
-- The results do not demonstrate confirmed unknown-attack detection.
+- The reported run used the clean sample split and did not test controlled feature corruption or a held-out attack.
+- Therefore, the results do not demonstrate confirmed unknown-attack detection.
 - The Isolation Forest uses labels during preprocessing to select benign training records, although model fitting itself is unsupervised.
 - The CNN uses a fixed threshold of 0.75 that was not extensively optimized.
 - The models were evaluated on dataset records, not live hospital traffic.
