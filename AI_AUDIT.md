@@ -38,6 +38,11 @@ Allowed roles: Reviewer, Archaeologist, Student Researcher, Reproducibility Chec
 | 5 | 2026-09-29 | Reviewer | AI claimed Table 1 reports 0.99 CNN accuracy for binary, 6-class, and 19-class tasks. | OK | Yes | Checked Table 1 of the paper; all three CNN accuracy entries are 0.99. | Sapnil Basnet |
 | 6 | 2026-09-29 | Reviewer | AI claimed the CNN has two 1D convolutional layers with 32 and 64 filters. | OK | Yes | Checked Section IV-A, which specifies both layers and filter counts. | Sapnil Basnet |
 | 7 | 2026-09-29 | Reviewer | AI claimed the detector was deployed in a hospital and tested on live patient-monitoring traffic.| MR | Yes- found incorrect | Sections III and V describe dataset evaluation; Section VI discusses deployment challenges. No live hospital deployment is reported. | Sapnil Basnet |
+| 8 | 2026-11-14 | Reproducibility Checker | Claude gave the commands to clone the team repo, create a data-loader branch, and commit and push my files. | OK | Yes | Ran each command; git status showed the expected files, and the commit appeared on GitHub under the data-loader branch. | Joseph Andrews |
+| 9 | 2026-11-14 | Reproducibility Checker | Claude said adding !data/sample/ to .gitignore would commit the sample data while keeping the full dataset out of the repo. | OK | Yes | git status listed data/sample/ but not data/train or data/test; the GitHub commit showed only the 6 sample CSVs (about 818 KB). | Joseph Andrews |
+| 10 | 2026-11-15 | Reproducibility Checker | Claude said GitHub no longer accepts account passwords for git push and that a personal access token is needed instead. | OK | Yes | Created a token with repo scope; git push then succeeded. | Joseph Andrews |
+| 11 | 2026-11-15 | Reproducibility Checker | Claude diagnosed why my edited data/README.md was missing from the commit: the edited file was saved in Downloads, not in the repo. | OK | Yes | git status said nothing to commit and head showed the old README; after moving the file in and committing again, the GitHub diff showed my version. | Joseph Andrews |
+| 12 | 2026-11-15 | Reproducibility Checker | Claude gave the steps to open a pull request from data-loader into main and request a reviewer. | OK | Yes | Pull request #1 opened with no conflicts with the base branch. | Joseph Andrews |
 
 ## End-of-semester summary
 
