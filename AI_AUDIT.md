@@ -1,8 +1,9 @@
 # AI_AUDIT Team AI Verification Log
 
-**Course:** TBD - the supplied AI audit template says "CS 4379H Cryptography," while the supplied group-project brief says "CS 4371 Computer System Security." Confirm the correct label with the instructor.
+**Course:**  "CS 4371 Computer System Security."
 
-**Team name / number:** TBD
+**Team name / number:** Robust IoMT Intrusion Detection; Team 1
+
 
 **Paper:** *Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection*
 
