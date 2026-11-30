@@ -123,9 +123,11 @@ The complete pipeline was executed using Python 3.12.10 and TensorFlow 2.21.0.
 | True positives | **3,402** | 3,291 |
 
 The CNN performed better on every reported metric. It detected 3,402 of the 3,744 malicious test records and produced 49 false alarms.
+
 <img width="750" height="600" alt="image" src="https://github.com/user-attachments/assets/e9ee5769-15d0-4a26-ae21-57387f1c30c6" />
 
 The Isolation Forest detected 3,291 malicious records without fitting on labeled attack examples, but it missed 453 attacks and produced 304 false alarms.
+
 <img width="750" height="600" alt="image" src="https://github.com/user-attachments/assets/865a4d94-5a9c-4721-8119-0685e917d89a" />
 
 ## Requirements
