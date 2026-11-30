@@ -57,7 +57,8 @@ Allowed roles: Reviewer, Archaeologist, Student Researcher, Reproducibility Chec
 Complete this section before the final demonstration.
 
 - **Total AI outputs logged:** 18
-- **Verified correct:** 17
+- **Verified correct:** 15
+- **Partially verified:** 2
 - **Failed verification:** 1
 - **Failure 1:** AI claimed the CNN was deployed in a hospital and tested on live patient-monitoring traffic. We checked the original paper and found that the authors evaluated the model on a dataset and discussed deployment challenges. They reported no live hospital deployment.
 - **Failure 2:** No second failure was documented in the audit log.
