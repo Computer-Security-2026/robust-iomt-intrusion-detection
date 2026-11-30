@@ -7,7 +7,7 @@
 
 **Paper:** *Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection*
 
-**AI assistant(s) used:** OpenAI Codex (GPT-5)
+**AI assistant(s) used:** OpenAI Codex (GPT-5), Claude Opus 5.5
 
 ## How to use this log
 
