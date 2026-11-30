@@ -19,7 +19,10 @@ def get_attack_name(file_path):
     file_name = os.path.basename(file_path)
     file_name = file_name.replace("_train.pcap.csv", "")
     file_name = file_name.replace("_test.pcap.csv", "")
-    return file_name                                 # 'ARP_Spoofing'
+    return file_name# 'ARP_Spoofing'
+
+#This function reads every CSV in one folder, adds an attack name 
+#and a 0/1 label to every row, and stacks all the files into one table.
 def read_folder(folder):
     #Read every CSV in a folder into one table
     #Adds two columns attack and label
@@ -40,10 +43,14 @@ def read_folder(folder):
         raise FileNotFoundError("No CSV files found in " + folder)
     #Stack all the tables on top of each other into one big table
     return pd.concat(all_tables, ignore_index=True)
+    
 def load_data(data_folder="data", holdout=None):
     #Load scale the train and test data for the models
     #An attack name to remove from training only
     #Returns a dictionary with X_train, y_train, X_test, y_test, X_train_benign, attack_test, and feature_names
+    if not os.path.isdir(os.path.join(data_folder, "train")):
+        print("Full data not found, using data/sample instead.")
+        data_folder = os.path.join(data_folder, "sample")
     #step 1 read the CSV files
     train = read_folder(os.path.join(data_folder, "train"))
     test = read_folder(os.path.join(data_folder, "test"))
@@ -90,6 +97,7 @@ def load_data(data_folder="data", holdout=None):
     }
     print_summary(data)
     return data
+    
 def print_summary(data):
     #print a short report
     print("------------------------------------------")
@@ -108,6 +116,7 @@ def print_summary(data):
     print("Bad values left in X_train:", np.isnan(data["X_train"]).sum())
     print("Bad values left in X_test:", np.isnan(data["X_test"]).sum())
     print("------------------------------------------")
+    
 #This part only runs when you type:  python -m src.data_loader
 if __name__ == "__main__":
     print("NORMAL RUN (all attacks in training)")
