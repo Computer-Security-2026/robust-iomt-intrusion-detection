@@ -31,3 +31,10 @@ f0d68653cfe5873f280a0cd84323145d6112861819204b22e3d1e690d02df6ad  data/train/ARP
 a897da3919604aefb392ce88493441d3a871ac3174d95345f6c4d43dfa847a4a  data/test/ARP_Spoofing_test.pcap.csv
 bfbc0299d0c0c7a2e13c17aa513b15cceeef57034173104ba2309c3557154f83  data/test/Benign_test.pcap.csv
 d7b7d49d68fb6b1efe14ca5a5343d23c6e3ab00e86b0c64880ef99935f291b06  data/test/Recon-Port_Scan_test.pcap.csv
+## How to run it
+```
+pip install -r requirements.txt
+python -m src.data_loader
+python -m pytest tests/ -v
+```
+If the full data isn't in data/train and data/test, the code uses data/sample automatically.
