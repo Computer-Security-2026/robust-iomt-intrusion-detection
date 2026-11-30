@@ -34,24 +34,24 @@ Allowed roles: Reviewer, Archaeologist, Student Researcher, Reproducibility Chec
 | ---: | --- | --- | --- | :---: | :---: | --- | --- |
 | 1 | 2026-09-29 | Student Researcher | Proposed studying the robustness of the paper's CNN-based IoMT detector when network-flow features are missing or corrupted. | OK | Partially | The idea directly retains the paper's IoMT intrusion-detection task, dataset, and CNN baseline. Experimental feasibility still requires a successful baseline run. | Andres Rosso |
 | 2 | 2026-09-29 | Reproducibility Checker | Proposed reproducing binary classification, applying controlled feature corruption, and testing imputation or noise-augmented training. | OK | Partially | The original repository documents a binary configuration and a training command. The corruption and mitigation stages are proposed extensions and remain unverified until implemented. | Andres Rosso |
-| 3 | 2026-09-29 | Reproducibility Checker | Claimed that the original repository supports binary, 6-class, and 19-class configurations. | OK | Yes | Checked the original repository README, which documents `python main.py --class_config 2`, `6`, or `19`. | Person 4 - name TBD |
-| 4 | 2026-09-29 | Reviewer | Produced the root-level Markdown audit structure and category definitions used in this file. | OK | Yes | Compared it field by field with the instructor-provided `AI_AUDIT_Template_Fall2026.docx`. | Person 4 - name TBD |
+| 3 | 2026-09-29 | Reproducibility Checker | Claimed that the original repository supports binary, 6-class, and 19-class configurations. | OK | Yes | Checked the original repository README, which documents `python main.py --class_config 2`, `6`, or `19`. | Danah Alqahtani  |
+| 4 | 2026-09-29 | Reviewer | Produced the root-level Markdown audit structure and category definitions used in this file. | OK | Yes | Compared it field by field with the instructor-provided `AI_AUDIT_Template_Fall2026.docx`. | Danah Alqahtani  |
 | 5 | 2026-09-29 | Reviewer | AI claimed Table 1 reports 0.99 CNN accuracy for binary, 6-class, and 19-class tasks. | OK | Yes | Checked Table 1 of the paper; all three CNN accuracy entries are 0.99. | Sapnil Basnet |
 | 6 | 2026-09-29 | Reviewer | AI claimed the CNN has two 1D convolutional layers with 32 and 64 filters. | OK | Yes | Checked Section IV-A, which specifies both layers and filter counts. | Sapnil Basnet |
 | 7 | 2026-09-29 | Reviewer | AI claimed the detector was deployed in a hospital and tested on live patient-monitoring traffic.| MR | Yes- found incorrect | Sections III and V describe dataset evaluation; Section VI discusses deployment challenges. No live hospital deployment is reported. | Sapnil Basnet |
 | 8 | 2026-11-19 | Reproducibility Checker | Produced an Isolation Forest component that trains on benign-only traffic features, converts predictions to 0 for normal and 1 for suspicious, reverses the decision score so higher values mean more anomalous traffic, and adds automated tests. | OK | Yes | Ran the component on the sample CICIoMT2024 data; it produced 5,744 predictions for 5,744 test rows, and all 9 automated tests passed. | Danah Alqahtani |
 | 9 | 2026-11-29 | Reproducibility Checker | Codex pointed out that the CNN’s 93.09% accuracy hid a weakness on ARP spoofing. | OK | Yes | Compared both models’ predictions with the original attack labels on the same test split. The CNN missed 351 of 1,744 ARP spoofing records, and Isolation Forest missed 346. Both missed about one in five ARP spoofing records even though the CNN scored higher overall. | Sapnil Basnet |
-| 13 | 2026-11-29 | Reproducibility Checker | AI wrote the `evaluation.py` module to calculate Precision, Recall, F1, and False Negative Rate using `scikit-learn` and generate confusion matrices with `matplotlib`. | OK | Yes | Ran a manual test using a 4-row dummy array; confirmed the math matched the expected False Negative Rate of 0.5. | Karen Nyadu |
-| 14 | 2026-11-29 | Reproducibility Checker | AI diagnosed a `ModuleNotFoundError` for `matplotlib` and `tensorflow` in Codespaces and provided the `pip install` commands. | OK | Yes | Ran `pip install matplotlib tensorflow` and the model scripts executed without import errors. | Karen Nyadu |
-| 15 | 2026-11-29 | Reproducibility Checker | AI helped resolve a Git merge conflict in `requirements.txt` on a mobile device by instructing to "Accept both changes" so neither the new models nor the evaluation tools were lost. | OK | Yes | Git commit history shows the conflict was resolved and merged into the `dev` branch successfully. | Karen Nyadu |
+| 10 | 2026-11-29 | Reproducibility Checker | AI wrote the `evaluation.py` module to calculate Precision, Recall, F1, and False Negative Rate using `scikit-learn` and generate confusion matrices with `matplotlib`. | OK | Yes | Ran a manual test using a 4-row dummy array; confirmed the math matched the expected False Negative Rate of 0.5. | Karen Nyadu |
+| 11 | 2026-11-29 | Reproducibility Checker | AI diagnosed a `ModuleNotFoundError` for `matplotlib` and `tensorflow` in Codespaces and provided the `pip install` commands. | OK | Yes | Ran `pip install matplotlib tensorflow` and the model scripts executed without import errors. | Karen Nyadu |
+| 12 | 2026-11-29 | Reproducibility Checker | AI helped resolve a Git merge conflict in `requirements.txt` on a mobile device by instructing to "Accept both changes" so neither the new models nor the evaluation tools were lost. | OK | Yes | Git commit history shows the conflict was resolved and merged into the `dev` branch successfully. | Karen Nyadu |
 
 ## End-of-semester summary
 
 Complete this section before the final demonstration.
 
-- **Total AI outputs logged:** TBD
-- **Verified correct:** TBD
-- **Failed verification:** TBD
-- **Failure 1:** TBD
-- **Failure 2:** TBD
-- **Verification habit that saved the most time:** TBD
+- **Total AI outputs logged:** 12
+- **Verified correct:** 9
+- **Failed verification:** 1
+- **Failure 1:** AI claimed the CNN was deployed in a hospital and tested on live patient-monitoring traffic. We checked the original paper and found that the authors evaluated the model on a dataset and discussed deployment challenges. They reported no live hospital deployment.
+- **Failure 2:** No second failure was documented in the audit log.
+- **Verification habit that saved the most time:** We checked AI claims against the original paper or actual program output. For example, comparing predictions with the test labels showed that both models missed about one in five ARP spoofing records, a weakness that overall accuracy alone did not show.
