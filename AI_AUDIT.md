@@ -44,13 +44,16 @@ Allowed roles: Reviewer, Archaeologist, Student Researcher, Reproducibility Chec
 | 10 | 2026-11-29 | Reproducibility Checker | AI wrote the `evaluation.py` module to calculate Precision, Recall, F1, and False Negative Rate using `scikit-learn` and generate confusion matrices with `matplotlib`. | OK | Yes | Ran a manual test using a 4-row dummy array; confirmed the math matched the expected False Negative Rate of 0.5. | Karen Nyadu |
 | 11 | 2026-11-29 | Reproducibility Checker | AI diagnosed a `ModuleNotFoundError` for `matplotlib` and `tensorflow` in Codespaces and provided the `pip install` commands. | OK | Yes | Ran `pip install matplotlib tensorflow` and the model scripts executed without import errors. | Karen Nyadu |
 | 12 | 2026-11-29 | Reproducibility Checker | AI helped resolve a Git merge conflict in `requirements.txt` on a mobile device by instructing to "Accept both changes" so neither the new models nor the evaluation tools were lost. | OK | Yes | Git commit history shows the conflict was resolved and merged into the `dev` branch successfully. | Karen Nyadu |
+| 13 | 2026-11-30 | Archaeologist | AI identified Dadkhah et al. (2024) as the foundational dataset paper and Doménech et al. (2025) as a follow-up to Mohamadi et al.’s CNN study. | OK | Yes | Checked the papers directly. Mohamadi et al. cite Dadkhah et al. as reference [15] and use their CICIoMT2024 dataset. Doménech et al. cite Mohamadi et al. as reference [40], discuss their CNN results and metric weighting, and compare general IoT and medical IoT datasets. | Dannah Alqahtani |
+| 14 | 2026-11-29 | Quanta Correspondent | AI helped explain why the CNN’s 93.09% overall accuracy could hide a weakness on ARP spoofing. | OK | Yes | Compared predictions with the original test labels. The CNN missed 351 of 1,744 ARP spoofing records, and Isolation Forest missed 346. Both models missed about one in five ARP spoofing records. | Karen Nyadu |
+
 
 ## End-of-semester summary
 
 Complete this section before the final demonstration.
 
-- **Total AI outputs logged:** 12
-- **Verified correct:** 9
+- **Total AI outputs logged:** 14
+- **Verified correct:** 11
 - **Failed verification:** 1
 - **Failure 1:** AI claimed the CNN was deployed in a hospital and tested on live patient-monitoring traffic. We checked the original paper and found that the authors evaluated the model on a dataset and discussed deployment challenges. They reported no live hospital deployment.
 - **Failure 2:** No second failure was documented in the audit log.
