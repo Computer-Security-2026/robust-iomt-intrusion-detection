@@ -129,7 +129,7 @@ def predictions(model, X_test):
 # Step 7: Save Data to Results/ Main
 if __name__ == "__main__":
     # Load data, train model, make predictions/probabilities on test data
-    data = load_data()
+    data = load_data(data_folder=os.path.join("data", "sample"))
     model = train_model(data["X_train"], data["y_train"])
     y_pred, score = predictions(model, data["X_test"])
 
