@@ -147,7 +147,6 @@ Clone the repository and open its root directory:
 ```powershell
 git clone https://github.com/Computer-Security-2026/robust-iomt-intrusion-detection.git
 cd robust-iomt-intrusion-detection
-git switch dev
 ```
 
 Create a virtual environment:
@@ -325,4 +324,5 @@ AI-generated code or documentation is treated as unverified until it has been re
 - Paper: *Securing Healthcare with Deep Learning: A CNN-Based Model for Medical IoT Threat Detection*
 - [Original paper implementation](https://github.com/alirezamohamadiam/Securing-Healthcare-with-Deep-Learning-A-CNN-Based-Model-for-medical-IoT-Threat-Detection)
 - Dataset: CICIoMT2024
--
+- **Foundational dataset paper:** [Dadkhah et al. (2024), *CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT*](https://doi.org/10.1016/j.iot.2024.101351). Mohamadi et al. cite this work as reference [15] and use its dataset.
+- **Follow-up study:** [Doménech et al. (2025), *Evaluating and enhancing intrusion detection systems in IoMT: The importance of domain-specific datasets*](https://doi.org/10.1016/j.iot.2025.101631). The authors cite Mohamadi et al. as reference [40], discuss their CNN results and metric weighting, and compare general IoT and medical IoT datasets.
