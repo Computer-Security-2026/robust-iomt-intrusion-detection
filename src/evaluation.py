@@ -7,6 +7,7 @@ Produces metrics, confusion matrices, and results/metrics.csv.
 import os
 import numpy as np
 import pandas as pd
+from src.data_loader import load_data
 from sklearn.metrics import (
     precision_score, recall_score, f1_score,
     accuracy_score, confusion_matrix
@@ -89,3 +90,30 @@ def evaluate_all(y_test, cnn_pred, if_pred,
                           os.path.join(out_dir, "cm_isolation_forest.png"))
 
     return pd.DataFrame(rows)
+    if __name__ == "__main__":
+    src_dir = os.path.dirname(__file__)
+    root_dir = os.path.dirname(src_dir)
+    data_dir = os.path.join(root_dir, "data", "sample")
+    results_dir = os.path.join(root_dir, "results")
+
+    data = load_data(data_folder=data_dir)
+
+    cnn_predictions = np.load(
+        os.path.join(results_dir, "cnn_predictions.npy")
+    )
+
+    isolation_forest_predictions = np.load(
+        os.path.join(results_dir, "isolation_forest_predictions.npy")
+    )
+
+    metrics = evaluate_all(
+        data["y_test"],
+        cnn_predictions,
+        isolation_forest_predictions,
+        out_csv=os.path.join(results_dir, "metrics.csv"),
+        out_dir=results_dir
+    )
+
+    print("\n--- FINAL EVALUATION ---")
+    print(metrics.to_string(index=False))
+    print("\nResults saved in:", results_dir)
